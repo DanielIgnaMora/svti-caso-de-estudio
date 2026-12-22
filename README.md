@@ -4,7 +4,7 @@
 
 ## El problema
 
-Revisar contenedores a mano exige anotar su número, juzgar su estado y guardar evidencia de cada uno. Este sistema lo hace a partir del video de tres cámaras IP, en un computador local y sin depender de internet.
+Revisar contenedores a mano exige anotar su número, juzgar su estado y guardar evidencia de cada uno. Este sistema lo hace a partir del video de cámaras IP, en un computador local y sin depender de internet.
 
 ## Mi participación
 
@@ -33,7 +33,7 @@ flowchart LR
 
 **Separar los datos por contenedor, no por foto.** Hay varias fotos de cada contenedor. Si el mismo aparece en entrenamiento y en prueba, el resultado sale inflado. Por eso separé los 47 contenedores completos entre los conjuntos.
 
-**Elegir el modelo por el resultado final, no por su métrica.** Un detector reentrenado subió de 0,842 a 0,995 de mAP50 en las fotos del puerto. Pero al probar el sistema completo con tres videos de bodega no permitió leer ningún número, porque recortaba mal la zona. El modelo anterior permitió leer cuatro, así que lo mantuve.
+**Elegir el modelo por el resultado final, no por su métrica.** Un detector reentrenado subió de 0,842 a 0,995 de mAP50 en fotos tomadas en terreno. Pero al probar el sistema completo con tres videos de bodega no permitió leer ningún número, porque recortaba mal la zona. El modelo anterior permitió leer cuatro, así que lo mantuve.
 
 **Dejar lo dudoso como no concluyente.** El clasificador solo decide con una confianza de 0,97 o más. El resto pasa a revisión de una persona.
 
@@ -43,8 +43,8 @@ flowchart LR
 
 | Componente | Resultado | Prueba |
 |---|---|---|
-| Detector de contenedores en uso | mAP50 de 0,842 | Fotos del puerto |
-| Clasificador de estado | Exactitud de 84,8 % y balanceada de 87,5 % | Fotos del puerto |
+| Detector de contenedores en uso | mAP50 de 0,842 | Fotos tomadas en terreno |
+| Clasificador de estado | Exactitud de 84,8 % y balanceada de 87,5 % | Fotos tomadas en terreno |
 | Detector de daños | mAP50 de 63,9 % | Conjunto público |
 | Lectura de números | 4 leídos, 2 con validación ISO completa, en 7 registros | Tres videos de bodega |
 
